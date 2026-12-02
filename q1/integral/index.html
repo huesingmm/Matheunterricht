@@ -328,7 +328,8 @@ const MISSIONS = [
 {
 id: 1, uv: "GK-A3", title: "Von der Änderungsrate zum Bestand", short: "Zufluss-Mission",
 leitfrage: "Wie kann man aus der Änderungsrate einer Größe auf ihren Bestand schließen?",
-why: { title: "Warum dich das betrifft", text: "Deine Fitness-App misst nur deine Geschwindigkeit – trotzdem kennt sie die zurückgelegte Strecke. Dein Handy kennt nur die Ladeleistung und schätzt trotzdem, wann der Akku voll ist. In beiden Fällen wird aus einer Änderungsrate ein Bestand rekonstruiert. Das ist die Umkehrung dessen, was du in der EF mit Änderungsraten gemacht hast." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Ladeprotokoll an der Schnellladesäule“ (Beispiel bei „Wissen sichern“), Wassertank (Labor), Radtour, Fahrtenschreiber mit `sum(` und `cumulativeSum(` (Üben und CAS-Box) und der Merkkasten. Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Eine Schnellladesäule zeigt nur die Ladeleistung in kW an – trotzdem will die Kundin wissen, wie viel Energie im Akku gelandet ist und was das kostet. Das ist Alltag für Kfz-Mechatronikerinnen und -Mechatroniker mit Hochvolt-Schwerpunkt. Deine Fitness-App misst nur deine Geschwindigkeit – trotzdem kennt sie die zurückgelegte Strecke. Dein Handy kennt nur die Ladeleistung und schätzt trotzdem, wann der Akku voll ist. In beiden Fällen wird aus einer Änderungsrate ein Bestand rekonstruiert. Das ist die Umkehrung dessen, was du in der EF mit Änderungsraten gemacht hast." },
 ziele: [
   "Ich kann bei stückweise konstanter Änderungsrate die Gesamtänderung als Summe von Produkten „Rate · Zeit“ berechnen.",
   "Ich kann die Gesamtänderung als Flächeninhalt unter dem Graphen der Änderungsrate deuten.",
@@ -348,16 +349,20 @@ lab: { key: "rate", title: "Zufluss-Labor", intro: "In einen Tank fließt Wasser
     { t: "mc", q: "In welchem Zeitraum steigt der Bestandsgraph am steilsten?", o: ["von 2 bis 5 min", "von 0 bis 2 min", "von 6 bis 8 min"], a: 0, fb: "Dort ist die Rate mit 5 L/min am größten. Die Rate ist die Steigung des Bestandsgraphen." }] },
 cas: { steps: [
   ["Liste der Raten und Liste der Zeitdauern multiplizieren und addieren (Listen mit geschweiften Klammern, Taste ctrl + ( )", "sum({3,5,0,2}*{2,3,1,2})"],
-  ["Ergebnis mit Anfangsbestand: Bestand nach 8 min", "10+sum({3,5,0,2}*{2,3,1,2})"]],
+  ["Ergebnis mit Anfangsbestand: Bestand nach 8 min", "10+sum({3,5,0,2}*{2,3,1,2})"],
+  ["Bestand nach jedem Abschnitt: aufsummierte Liste (Katalog › cumulativeSum)", "10+cumulativeSum({3,5,0,2}*{2,3,1,2})"]],
   tip: "Listen sind praktisch für Messreihen: Der CAS multipliziert Listen elementweise. sum( findest du unter Menü › Statistik › Listenoperationen › Summe der Elemente." },
 merk: { title: "Von der Änderungsrate zum Bestand", lines: [
   { q: "Ist die Änderungsrate r in einem Zeitraum der Länge Δt konstant, ändert sich der Bestand um {{r · Δt~r + Δt~r / Δt}}.", a: [0] },
   { q: "Bei stückweise konstanter Rate addiert man diese Produkte: r₁·Δt₁ + r₂·Δt₂ + … Das nennt man eine {{Produktsumme~Differenzenquotient~Wertetabelle}}.", a: [0] },
   { q: "Geometrisch ist die Gesamtänderung der {{Flächeninhalt~Umfang~Steigung}} zwischen dem Graphen der Änderungsrate und der {{t-Achse~y-Achse}}.", a: [0, 0] },
   { q: "Bestand am Ende = {{Anfangsbestand + Gesamtänderung~Gesamtänderung − Anfangsbestand~Anfangsbestand · Gesamtänderung}}. Ist die Rate positiv, {{steigt~fällt}} der Bestandsgraph.", a: [0, 0] }] },
-beispiel: { title: "Pool befüllen", aufgabe: "Ein Pool enthält 2 m³ Wasser. Zuerst fließen 3 Stunden lang 1,5 m³/h zu, danach 2 Stunden lang 0,5 m³/h. Wie viel Wasser ist nach 5 Stunden im Pool?", steps: [
-  "Erstes Produkt: 1,5 m³/h · 3 h = 4,5 m³.", "Zweites Produkt: 0,5 m³/h · 2 h = 1 m³.", "Gesamtänderung (Produktsumme): 4,5 + 1 = 5,5 m³ – das ist die Fläche unter dem Ratengraphen.", "Bestand: 2 + 5,5 = 7,5 m³ Wasser."] },
+beispiel: { title: "Ladeprotokoll an der Schnellladesäule (Einstieg der Stunde)", aufgabe: "Ein E-Auto-Akku (Kapazität 80 kWh) enthält zu Beginn 16 kWh. Die Säule lädt 15 min mit 120 kW, dann 15 min mit 80 kW und 15 min mit 40 kW. Wie viel Energie wird geladen, wie voll ist der Akku nach 45 min und was kostet die Ladung bei 0,59 € pro kWh?", steps: [
+  "Einheiten anpassen: 15 min = 0,25 h. Leistung (kW) · Zeit (h) = Energie (kWh).", "Produktsumme: 120 · 0,25 + 80 · 0,25 + 40 · 0,25 = 30 + 20 + 10 = 60 kWh – das ist die Fläche unter dem Leistungsgraphen.", "Akkustand: 16 + 60 = 76 kWh (95 %). Kosten: 60 · 0,59 € = 35,40 €.", "Der Graph der Energie im Akku steigt immer, aber immer flacher (Steigungen 120, 80, 40 kW): Die Ladeleistung ist seine Steigung."] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Beruf", t: "num", q: "Ladeprotokoll aus dem Unterricht: Eine Säule lädt 15 min mit 120 kW, 15 min mit 80 kW und 15 min mit 40 kW. Wie viele kWh werden insgesamt geladen?", a: 60, h: "15 min = 0,25 h. Leistung · Zeit für jeden Abschnitt, dann addieren.", fb: "30 + 20 + 10 = 60 kWh. Wer mit Minuten rechnet, erhält 3 600 – viel mehr, als ein Akku fasst." },
+  { lvl: "S", tool: "H", ctx: "Sport", t: "num", q: "Radtour: 0,5 h mit 20 km/h, 1 h mit 16 km/h, 0,25 h Pause, dann 0,5 h mit 24 km/h. Wie lang ist die Gesamtstrecke in km?", a: 38, h: "Die Pause liefert den Summanden 0,25 · 0.", fb: "10 + 16 + 0 + 12 = 38 km." },
+  { lvl: "S", tool: "C", ctx: "Beruf", t: "num", q: "Fahrtenschreiber: 48, 52, 60, 57, 44, 40 km/h, jeweils 0,25 h lang. Bestimme mit cumulativeSum({48,52,60,57,44,40})*0.25 die Strecke nach 60 Minuten (in km).", a: 54.25, tol: 0.01, h: "Das vierte Element der aufsummierten Liste gehört zu 60 min.", fb: "{12; 25; 40; 54,25; 65,25; 75,25}: nach 60 min sind es 54,25 km." },
   { lvl: "B", tool: "H", ctx: "Sport", t: "num", q: "Ein Radfahrer fährt 0,5 h mit 20 km/h und dann 1 h mit 16 km/h. Wie lang ist die Gesamtstrecke in km?", a: 26, h: "Geschwindigkeit · Zeit für jeden Abschnitt, dann addieren.", fb: "10 + 16 = 26 km." },
   { lvl: "B", tool: "H", ctx: "Smartphone", t: "num", q: "Ein Handy lädt 30 min lang mit 2 % pro Minute, danach 40 min mit 0,5 % pro Minute. Um wie viele Prozentpunkte steigt der Akkustand?", a: 80, h: "30 · 2 + 40 · 0,5", fb: "60 + 20 = 80 Prozentpunkte." },
   { lvl: "B", tool: "H", t: "mc", q: "Welche Einheit hat die Fläche unter dem Graphen einer Zuflussrate in Liter pro Minute (t in Minuten)?", o: ["Liter", "Liter pro Minute", "Minuten", "Liter pro Minute²"], a: 0, h: "Multipliziere die Einheiten der Achsen.", fb: "L/min · min = L." },
@@ -375,7 +380,7 @@ check: [
   { z: 3, tool: "H", t: "num", q: "Anfangsbestand 20 L, Gesamtänderung −8 L. Wie groß ist der Endbestand?", a: 12, fb: "20 − 8 = 12 L." },
   { z: 3, tool: "H", t: "mc", q: "Die Zuflussrate ist positiv, wird aber immer kleiner. Wie verläuft der Bestandsgraph?", o: ["steigend, aber immer flacher", "fallend", "steigend und immer steiler"], a: 0, fb: "Positive Rate ⇒ steigend; kleinere Rate ⇒ geringere Steigung." }],
 tips: [
-  { low: ["Zeichne zu jeder Aufgabe ein Säulendiagramm der Rate und schreibe in jede Säule „Höhe · Breite“.", "Prüfe immer die Einheiten: (L/min) · min = L."], high: "Erfinde selbst eine Aufgabe mit drei Phasen (Zufluss, Pause, Abfluss) und tausche sie in der Präsenzstunde." },
+  { low: ["Zeichne zu jeder Aufgabe ein Säulendiagramm der Rate und schreibe in jede Säule „Höhe · Breite“.", "Prüfe immer die Einheiten: (L/min) · min = L."], high: "Erfinde selbst eine Aufgabe mit drei Phasen (Zufluss, Pause, Abfluss) und tausche sie im Unterricht." },
   { low: ["Merke: Rate auf der y-Achse, Zeit auf der x-Achse ⇒ Fläche = Rate · Zeit = Menge.", "Wiederhole im Labor: Wie verändert sich die gefärbte Fläche, wenn du t vergrößerst?"], high: "Überlege, wie man die Fläche bestimmen könnte, wenn der Ratengraph keine Treppe, sondern eine Kurve ist." },
   { low: ["Bestand = Anfangsbestand + bisherige Änderung. Schreibe diese Zeile immer als ersten Schritt auf.", "Verbinde: hohe Rate ⇒ steiler Bestandsgraph; Rate 0 ⇒ waagerecht."], high: "Skizziere zu einer Zuflussrate mit drei Stufen den Bestandsgraphen, ohne zu rechnen, und kontrolliere im Labor." }],
 loops: [
@@ -402,7 +407,8 @@ vertiefung: [
 {
 id: 2, uv: "GK-A3", title: "Orientierte Flächen & Bilanz", short: "Bilanz-Mission",
 leitfrage: "Was passiert, wenn die Änderungsrate negativ wird – und was zählt dann als Fläche?",
-why: { title: "Warum dich das betrifft", text: "Ein Regenrückhaltebecken füllt sich bei Starkregen und läuft danach wieder leer. Dein Konto bekommt Einnahmen und hat Ausgaben. Ein Fahrstuhl fährt hoch und runter. Ob am Ende mehr oder weniger da ist, entscheidet die Bilanz: Zunahmen zählen positiv, Abnahmen negativ." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Follower-Bilanz“ (Beispiel bei „Wissen sichern“), Regenrückhaltebecken mit r(t) = 4 − t, Aufzug und Sparkonto, Pumpspeicherkraftwerk mit `∫(`, `abs(` und `solve(` (Üben und CAS-Box) und der Merkkasten. Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Social-Media-Managerinnen und -Manager sehen täglich, wie viele Follower dazukommen und wie viele abspringen. Nach einem misslungenen Post kann die Rate negativ werden. Ein Regenrückhaltebecken füllt sich bei Starkregen und läuft danach wieder leer. Dein Konto bekommt Einnahmen und hat Ausgaben. Ein Fahrstuhl fährt hoch und runter. Ob am Ende mehr oder weniger da ist, entscheidet die Bilanz: Zunahmen zählen positiv, Abnahmen negativ." },
 ziele: [
   "Ich kann Flächen oberhalb der Achse positiv und unterhalb negativ bilanzieren (orientierte Flächen).",
   "Ich kann orientierte Flächen im Sachzusammenhang deuten.",
@@ -423,16 +429,20 @@ lab: { key: "bilanz", title: "Bilanz-Labor", intro: "Wähle eine Zu- und Abfluss
 cas: { steps: [
   ["Rate definieren (:= über ctrl + ⊟ bzw. die Taste rechts neben der 9)", "r(t):=4-t"],
   ["Bilanz = Integral (Menü › Analysis › Integral)", "∫(r(t),t,0,8)"],
-  ["Gesamtfläche: Betrag integrieren (abs über den Katalog oder Taste ctrl + ×)", "∫(abs(r(t)),t,0,8)"]],
+  ["Gesamtfläche: Betrag integrieren (abs über den Katalog oder Taste ctrl + ×)", "∫(abs(r(t)),t,0,8)"],
+  ["Vorzeichenwechsel der Rate finden (z. B. Pumpspeicher)", "solve(0.5t^2-3t+2.5=0,t)"]],
   tip: "Der CAS rechnet beim Integral immer die Bilanz der orientierten Flächen. Für die Gesamtfläche brauchst du abs( oder du teilst an den Nullstellen auf." },
 merk: { title: "Orientierte Flächen und Bilanz", lines: [
   { q: "Liegt der Graph der Änderungsrate unterhalb der t-Achse, ist die Rate {{negativ~positiv}} und der Bestand {{nimmt ab~nimmt zu}}.", a: [0, 0] },
   { q: "Orientierte Fläche: Flächen oberhalb der Achse zählen {{positiv~negativ}}, Flächen unterhalb {{negativ~positiv}}.", a: [0, 0] },
   { q: "Die Summe der orientierten Flächen heißt {{Bilanz~Gesamtfläche~Mittelwert}}; sie gibt die Gesamtänderung des Bestands an.", a: [0] },
   { q: "Wechselt die Rate ihr Vorzeichen von + nach −, hat der Bestand dort ein {{Maximum~Minimum}}; von − nach + ein {{Minimum~Maximum}}.", a: [0, 0] }] },
-beispiel: { title: "Becken mit Zu- und Abfluss", aufgabe: "Ein Becken enthält 20 m³. Die Rate beträgt von 0 bis 3 h +4 m³/h, von 3 bis 5 h −6 m³/h und von 5 bis 6 h +2 m³/h. Bestimme Bilanz, Endbestand und Gesamtfläche.", steps: [
-  "Orientierte Flächen: +4·3 = +12;  −6·2 = −12;  +2·1 = +2.", "Bilanz: 12 − 12 + 2 = 2 m³ ⇒ Endbestand 20 + 2 = 22 m³.", "Gesamtfläche (alle Flächen positiv): 12 + 12 + 2 = 26 m³ – so viel Wasser ist insgesamt durch die Rohre geflossen.", "Größter Bestand bei t = 3 h (32 m³), danach Minimum bei t = 5 h (20 m³)."] },
+beispiel: { title: "Follower-Bilanz (Einstieg der Stunde)", aufgabe: "Ein Gaming-Kanal hat 5 000 Follower. Die Änderungsrate beträgt von Tag 0 bis 4 +300 Follower/Tag, von Tag 4 bis 6 −450 Follower/Tag (misslungener Werbepost) und von Tag 6 bis 10 +150 Follower/Tag. Wie viele Follower hat der Kanal nach 10 Tagen, wann die meisten, und wie viele Follow- und Unfollow-Vorgänge gab es?", steps: [
+  "Orientierte Flächen: +300 · 4 = +1 200;  −450 · 2 = −900;  +150 · 4 = +600.", "Bilanz: 1 200 − 900 + 600 = +900 ⇒ 5 900 Follower nach 10 Tagen.", "Die meisten Follower nach 4 Tagen (6 200): Dort wechselt die Rate von + nach −. Ab dann die wenigsten nach 6 Tagen (5 300).", "Gesamtfläche: 1 200 + 900 + 600 = 2 700 Follow- und Unfollow-Vorgänge – das ist etwas anderes als die Bilanz."] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Social Media", t: "num", q: "Follower-Bilanz aus dem Unterricht: 5 000 Follower, Tag 0–4: +300/Tag, Tag 4–6: −450/Tag. Wie viele Follower sind es nach 6 Tagen?", a: 5300, h: "5 000 + 4 · 300 − 2 · 450", fb: "6 200 nach 4 Tagen, dann 900 weniger: 5 300." },
+  { lvl: "B", tool: "H", ctx: "Beruf", t: "num", q: "Regenrückhaltebecken: 50 m³ zu Beginn, Rate r(t) = 4 − t (m³/min). Wie groß ist der größte Bestand in m³?", a: 58, h: "Die Rate wechselt bei t = 4 das Vorzeichen. Dreiecksfläche von 0 bis 4.", fb: "½ · 4 · 4 = 8 ⇒ 50 + 8 = 58 m³ bei t = 4 min." },
+  { lvl: "S", tool: "C", ctx: "Energie", t: "num", q: "Pumpspeicherkraftwerk: r(t) = 0,5t² − 3t + 2,5 (Tsd. m³/h), 0 ≤ t ≤ 6. Berechne mit dem CAS die Gesamtfläche ∫(abs(r(t)),t,0,6) auf zwei Nachkommastellen.", a: 7.67, tol: 0.01, h: "r(t):=0.5t^2-3t+2.5 definieren, dann ∫(abs(r(t)),t,0,6) und ctrl + enter.", fb: "23/3 ≈ 7,67: Insgesamt wurden rund 7 670 m³ bewegt. Die Bilanz ∫(r(t),t,0,6) ist dagegen −3." },
   { lvl: "B", tool: "H", t: "num", q: "Rate: +5 L/min für 2 min, dann −3 L/min für 4 min. Bilanz in L?", a: -2, h: "10 − 12", fb: "+10 − 12 = −2 L." },
   { lvl: "B", tool: "H", ctx: "Geld", t: "num", q: "Dein Konto: 3 Wochen lang kommen 15 € pro Woche dazu, danach gibst du 2 Wochen lang 20 € pro Woche aus. Bilanz in €?", a: 5, fb: "45 − 40 = 5 €." },
   { lvl: "B", tool: "H", t: "mc", q: "Der Graph einer Änderungsrate verläuft auf [2; 5] unterhalb der t-Achse. Was gilt für den Bestand dort?", o: ["Er nimmt ab.", "Er ist negativ.", "Er bleibt gleich."], a: 0, fb: "Achtung, häufiger Fehler: Eine negative Rate bedeutet nicht, dass der Bestand negativ ist!" },
@@ -477,7 +487,8 @@ vertiefung: [
 {
 id: 3, uv: "GK-A3", title: "Ober-, Unter- & Trapezsummen", short: "Näherungs-Mission",
 leitfrage: "Wie bestimmt man den Bestand, wenn sich die Rate ständig ändert – und wie genau geht das?",
-why: { title: "Warum dich das betrifft", text: "Kein Tacho misst ununterbrochen – Fitnessuhren, Navis und Stromzähler messen in kurzen Abständen und rechnen mit Produktsummen vieler schmaler Rechtecke. Je feiner die Messung, desto genauer das Ergebnis. Heute siehst du, wie aus der Näherung ein exakter Wert wird: das Integral." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „E-Scooter-Unfall“ (Beispiel bei „Wissen sichern“), Unter-, Ober- und Trapezsumme für f(x) = 0,5x² + 1 (Labor und Üben), Sprint-Analyse und der Grenzwert mit `Σ(` und `|` (CAS-Box). Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Kfz-Sachverständige rekonstruieren nach einem Unfall aus dem Datenlogger, wie weit ein Fahrzeug gefahren ist – der Logger kennt aber nur die Geschwindigkeit. Kein Tacho misst ununterbrochen – Fitnessuhren, Navis und Stromzähler messen in kurzen Abständen und rechnen mit Produktsummen vieler schmaler Rechtecke. Je feiner die Messung, desto genauer das Ergebnis. Heute siehst du, wie aus der Näherung ein exakter Wert wird: das Integral." },
 ziele: [
   "Ich kann Unter-, Ober- und Trapezsummen für eine Funktion berechnen.",
   "Ich kann Produktsummen mit dem Summenzeichen notieren und mit dem CAS berechnen.",
@@ -510,6 +521,9 @@ merk: { title: "Produktsummen und Integral", lines: [
 beispiel: { title: "E-Scooter: Strecke schätzen", aufgabe: "Ein E-Scooter beschleunigt mit v(t) = 0,5t² (in m/s). Schätze die Strecke in den ersten 4 Sekunden mit 4 Streifen ab.", steps: [
   "Δt = (4 − 0)/4 = 1 s.", "v steigt ⇒ Untersumme mit linken Rändern: (v(0) + v(1) + v(2) + v(3)) · 1 = 0 + 0,5 + 2 + 4,5 = 7 m.", "Obersumme mit rechten Rändern: 0,5 + 2 + 4,5 + 8 = 15 m. Also 7 m ≤ s ≤ 15 m.", "Trapezsumme: (7 + 15)/2 = 11 m. Der exakte Wert ist 32/3 ≈ 10,67 m (Mission 6)."] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Mathe", t: "num", q: "Gruppenpuzzle aus dem Unterricht: f(x) = 0,5x² + 1 auf [0; 3] mit n = 3 Streifen der Breite 1. Berechne die Untersumme U₃.", a: 5.5, h: "Linke Ränder: f(0) + f(1) + f(2), jeweils mal 1.", fb: "1 + 1,5 + 3 = 5,5. Die Obersumme O₃ = 1,5 + 3 + 5,5 = 10." },
+  { lvl: "S", tool: "H", ctx: "Mathe", t: "num", q: "Dieselbe Funktion mit n = 6 Streifen der Breite 0,5: Berechne die Obersumme O₆ (auf vier Nachkommastellen).", a: 8.6875, tol: 0.0001, h: "0,5 · (f(0,5) + f(1) + f(1,5) + f(2) + f(2,5) + f(3)) mit f(0,5) = 1,125 usw.", fb: "0,5 · 17,375 = 8,6875. Die Untersumme U₆ = 6,4375, die Trapezsumme 7,5625." },
+  { lvl: "S", tool: "C", ctx: "Mathe", t: "num", q: "Berechne mit dem CAS für f(x) = 0,5x² + 1 auf [0; 3] die Differenz O₁₀ − U₁₀.", a: 1.35, tol: 0.001, h: "Σ(f(i*0.3)*0.3,i,1,10) − Σ(f(i*0.3)*0.3,i,0,9)", fb: "8,1975 − 6,8475 = 1,35. Allgemein ist Oₙ − Uₙ = 13,5/n → 0." },
   { lvl: "B", tool: "H", t: "num", q: "f(x) = x² auf [0; 2], n = 2. Untersumme?", a: 1, h: "Δx = 1, linke Ränder: f(0) + f(1)", fb: "0 + 1 = 1." },
   { lvl: "B", tool: "H", t: "num", q: "f(x) = x² auf [0; 2], n = 2. Obersumme?", a: 5, h: "f(1) + f(2)", fb: "1 + 4 = 5." },
   { lvl: "B", tool: "H", t: "num", q: "Wie breit ist ein Streifen, wenn [1; 4] in n = 6 Streifen geteilt wird?", a: 0.5, fb: "(4 − 1)/6 = 0,5." },
@@ -554,7 +568,8 @@ vertiefung: [
 {
 id: 4, uv: "GK-A3", title: "Bilanzgraphen skizzieren", short: "Skizzen-Mission",
 leitfrage: "Wie sieht der Graph der Flächeninhaltsfunktion zu einer gegebenen Randfunktion aus?",
-why: { title: "Warum dich das betrifft", text: "Wetterdienste zeigen Niederschlagsraten, Energieversorger die Leistung von Windparks, Zoos die täglichen Besucherzahlen. Gefragt ist aber oft die Gesamtmenge bis jetzt. Wer aus dem Ratengraphen den Bestandsgraphen skizzieren kann, liest solche Grafiken wie ein Profi." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Festival-Check“ (Üben), Bilanzgraph-Labor statt Graphen-Domino, die Regeln für Bilanzgraphen, das Beispiel f(t) = t² − 4t + 3 und die Flächeninhaltsfunktion mit `∫(`, `solve(` und `fMax(` (CAS-Box). Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Das Sicherheitsteam eines Festivals sieht nur, wie viele Menschen pro Stunde netto aufs Gelände strömen – entscheidend ist aber, wann es am vollsten ist. Wetterdienste zeigen Niederschlagsraten, Energieversorger die Leistung von Windparks, Zoos die täglichen Besucherzahlen. Gefragt ist aber oft die Gesamtmenge bis jetzt. Wer aus dem Ratengraphen den Bestandsgraphen skizzieren kann, liest solche Grafiken wie ein Profi." },
 ziele: [
   "Ich kann aus dem Vorzeichen der Randfunktion ablesen, wo die Flächeninhaltsfunktion steigt oder fällt.",
   "Ich kann Extrem- und Wendestellen der Flächeninhaltsfunktion aus Nullstellen und Extremstellen der Randfunktion bestimmen.",
@@ -577,7 +592,9 @@ cas: { steps: [
   ["Flächeninhaltsfunktion definieren (Integral mit variabler oberer Grenze)", "a(x):=∫(f(t),t,0,x)"],
   ["Term von a anzeigen lassen", "a(x)"],
   ["Extremstellen von a: Nullstellen von f", "solve(f(x)=0,x)"],
-  ["Beide Graphen zeichnen: Graphs-Seite (ctrl + I › Graphs), f1(x)=f(x) und f2(x)=a(x)", "a(1)"]],
+  ["Beide Graphen zeichnen: Graphs-Seite (ctrl + I › Graphs), f1(x)=f(x) und f2(x)=a(x)", "a(1)"],
+  ["Festival: Personenzahl als Flächeninhaltsfunktion und ihr Maximum", "p(x):=∫(0.5t*(6-t),t,0,x)"],
+  ["Stelle des Maximums auf [0; 8] (Menü › Analysis › Funktionsmaximum)", "fMax(p(x),x,0,8)"]],
   tip: "Achte darauf, dass im Integral die Integrationsvariable t ist und x als obere Grenze steht." },
 merk: { title: "Flächeninhaltsfunktion skizzieren", lines: [
   { q: "Ist f(x) > 0, ist die Flächeninhaltsfunktion A dort streng monoton {{steigend~fallend}}; ist f(x) < 0, ist A {{fallend~steigend}}.", a: [0, 0] },
@@ -587,6 +604,8 @@ merk: { title: "Flächeninhaltsfunktion skizzieren", lines: [
 beispiel: { title: "Bilanzgraph zu einer Parabel", aufgabe: "Skizziere A(x) = Bilanz der Flächen von 0 bis x für f(t) = t² − 4t + 3 = (t − 1)(t − 3) auf [0; 4].", steps: [
   "Vorzeichen von f: positiv auf [0; 1), negativ auf (1; 3), positiv auf (3; 4].", "A steigt bis x = 1 (Hochpunkt), fällt bis x = 3 (Tiefpunkt) und steigt danach wieder.", "f hat bei t = 2 einen Tiefpunkt ⇒ A hat bei x = 2 eine Wendestelle (dort fällt A am stärksten).", "Start A(0) = 0. Kontrollwerte mit dem CAS: A(1) = 4/3 ≈ 1,33, A(3) = 0, A(4) = 4/3."] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Festival", t: "mc", q: "Festival-Check aus dem Unterricht: Die Netto-Zustromrate r(t) = 0,5t(6 − t) (Tsd. Personen/h, t in h ab 16 Uhr) ist um 19 Uhr maximal und wird um 22 Uhr null, danach negativ. Mia sagt: „Um 19 Uhr ist das Gelände am vollsten.“ Ben sagt: „Um 22 Uhr.“ Wer hat recht?", o: ["Ben: Bis 22 Uhr ist die Rate positiv, die Personenzahl wächst also weiter.", "Mia: Dort ist die Rate am größten.", "Beide: Maximum der Rate und Maximum des Bestands fallen zusammen."], a: 0, fb: "Um 19 Uhr wächst die Personenzahl nur am schnellsten (Wendestelle). Am vollsten ist es beim Vorzeichenwechsel + → − um 22 Uhr." },
+  { lvl: "S", tool: "C", ctx: "Festival", t: "num", q: "Bestimme mit dem CAS die größte Personenzahl auf dem Festivalgelände (in Tausend): p(x):=∫(0.5t*(6-t),t,0,x), dann fMax(p(x),x,0,8).", a: 18, h: "fMax liefert die Stelle x = 6. Setze sie in p ein.", fb: "p(6) = 18: höchstens 18 000 Personen um 22 Uhr. Die Zulassungsgrenze von 20 000 wird eingehalten." },
   { lvl: "B", tool: "H", t: "mc", q: "f ist auf [0; 5] positiv. Wie verläuft A dort?", o: ["streng monoton steigend", "streng monoton fallend", "konstant"], a: 0 },
   { lvl: "B", tool: "H", t: "mc", q: "f hat bei x = 3 eine Nullstelle mit Vorzeichenwechsel von − nach +. Was hat A dort?", o: ["einen Tiefpunkt", "einen Hochpunkt", "eine Wendestelle"], a: 0 },
   { lvl: "B", tool: "H", t: "mc", q: "f ist konstant 2. Welcher Graph gehört zu A (untere Grenze 0)?", o: ["eine Ursprungsgerade mit Steigung 2", "eine Waagerechte bei y = 2", "eine Parabel"], a: 0, fb: "A(x) = 2x." },
@@ -606,7 +625,7 @@ check: [
 tips: [
   { low: ["Markiere auf der x-Achse die Bereiche, in denen f positiv bzw. negativ ist – darüber schreibst du ↗ bzw. ↘ für A.", "Denke an einen Wassertank: Zufluss ⇒ Bestand steigt, egal ob der Zufluss gerade größer oder kleiner wird."], high: "Formuliere selbst eine Fehlvorstellung (z. B. „f fällt, also fällt A“) und widerlege sie mit einem Beispiel." },
   { low: ["Lerne die Übersetzung: Nullstelle von f (mit VZW) → Extremstelle von A; Extremstelle von f → Wendestelle von A.", "Das ist dieselbe Tabelle wie beim graphischen Ableiten in der EF – nur rückwärts gelesen."], high: "Untersuche im Labor f₃ vollständig: alle Extrem- und Wendestellen von A." },
-  { low: ["Skizziere zuerst nur Steigen/Fallen, dann die Extrempunkte, dann die Krümmung.", "Sichere die Skizze mit 2–3 Werten ab (Dreiecke/Rechtecke oder CAS)."], high: "Skizziere zu einer selbst gezeichneten Randfunktion den Bilanzgraphen und lass ihn in der Präsenzstunde prüfen." }],
+  { low: ["Skizziere zuerst nur Steigen/Fallen, dann die Extrempunkte, dann die Krümmung.", "Sichere die Skizze mit 2–3 Werten ab (Dreiecke/Rechtecke oder CAS)."], high: "Skizziere zu einer selbst gezeichneten Randfunktion den Bilanzgraphen und lass ihn im Unterricht prüfen." }],
 loops: [
   { explain: ["A misst die bisherige Bilanz. Kommt positive Fläche dazu (f > 0), wird A größer.", "Kommt negative Fläche dazu (f < 0), wird A kleiner.", "Wie steil f gerade steigt oder fällt, ist dafür egal."],
     items: [
@@ -760,7 +779,7 @@ check: [
   { z: 3, tool: "H", t: "num", q: "∫₀² 3x² dx = ? (F(x) = x³)", a: 8 },
   { z: 3, tool: "H", t: "num", q: "∫₁³ 2x dx = ?", a: 8, fb: "9 − 1 = 8." }],
 tips: [
-  { low: ["Zeichne einen schmalen Streifen unter einen Graphen und beschrifte Breite h und Höhe f(x).", "Sprich den Satz laut: „Die Fläche wächst so schnell, wie die Randfunktion hoch ist.“"], high: "Erkläre in der Präsenzstunde einer Mitschülerin die Streifen-Lupe in höchstens 60 Sekunden." },
+  { low: ["Zeichne einen schmalen Streifen unter einen Graphen und beschrifte Breite h und Höhe f(x).", "Sprich den Satz laut: „Die Fläche wächst so schnell, wie die Randfunktion hoch ist.“"], high: "Erkläre im Unterricht einer Mitschülerin die Streifen-Lupe in höchstens 60 Sekunden." },
   { low: ["Prüfen heißt ableiten: Ist F′ = f? Dann ist F Stammfunktion.", "Lege eine Tabelle an: Spalte f, Spalte F, Spalte „Probe F′“."], high: "Finde drei verschiedene Stammfunktionen zu f(x) = 6x und zeichne sie mit dem CAS." },
   { low: ["Hauptsatz in drei Schritten: 1. F finden, 2. F(b) und F(a) berechnen, 3. subtrahieren (oben minus unten).", "Kontrolliere jedes Ergebnis mit ∫(…,x,a,b) im CAS."], high: "Löse ∫₀¹ (x² + x³) dx ohne Hilfsmittel als exakten Bruch." }],
 loops: [
@@ -836,7 +855,7 @@ check: [
   { z: 3, tool: "H", t: "num", q: "F ist Stammfunktion von f(x) = 4 mit F(0) = 3. F(5) = ?", a: 23, fb: "F(x) = 4x + 3." }],
 tips: [
   { low: ["Merkspruch: „Exponent plus eins, durch den neuen Exponenten teilen.“", "Mach nach jeder Stammfunktion die Ableitungsprobe – sie dauert nur Sekunden."], high: "Übe mit Zeitlimit: 10 Stammfunktionen in 3 Minuten, danach Probe mit dem CAS." },
-  { low: ["Zerlege die Funktion in Summanden und schreibe jede Stammfunktion in eine eigene Zeile.", "Produkte immer erst ausmultiplizieren (MNU 6.1d)."], high: "Erfinde Fehler-Aufgaben (z. B. „Stammfunktion von 2x + 3 ist x² + 3“) für die Präsenzstunde." },
+  { low: ["Zerlege die Funktion in Summanden und schreibe jede Stammfunktion in eine eigene Zeile.", "Produkte immer erst ausmultiplizieren (MNU 6.1d)."], high: "Erfinde Fehler-Aufgaben (z. B. „Stammfunktion von 2x + 3 ist x² + 3“) für den Unterricht." },
   { low: ["Ein Punkt P(x₀ | y₀) legt C fest: F(x₀) = y₀ einsetzen und nach C auflösen.", "Mit dem CAS: Stammfunktion + c definieren und solve(ff(x₀)=y₀,c) nutzen."], high: "Bestimme zu f(x) = x² − 1 die Stammfunktion, deren Tiefpunkt auf der x-Achse liegt." }],
 loops: [
   { explain: ["xⁿ → xⁿ⁺¹/(n + 1).", "Beispiele: x → ½x²;  x² → ⅓x³;  x³ → ¼x⁴.", "Konstante k → k·x."],
@@ -1065,7 +1084,7 @@ check: [
   { z: 3, tool: "H", t: "mc", q: "Für r(t) = 3 − t ist der Bestand bei t = 3 …", o: ["maximal", "minimal", "null"], a: 0 },
   { z: 3, tool: "H", t: "mc", q: "Ein Modell für eine Zuflussrate liefert für t > 10 negative Werte, obwohl es keinen Abfluss gibt. Was folgt?", o: ["Das Modell ist nur für 0 ≤ t ≤ 10 sinnvoll.", "Das Becken hat ein Loch.", "Man muss den Betrag nehmen."], a: 0 }],
 tips: [
-  { low: ["Notiere zu jeder Aufgabe: Rate (mit Einheit), Zeitraum, gesuchte Größe (mit Einheit).", "Gesamteffekt = Integral der Rate über den Zeitraum."], high: "Recherchiere echte Daten (z. B. Leistung einer Solaranlage) und entwickle eine eigene Aufgabe für die Präsenzstunde." },
+  { low: ["Notiere zu jeder Aufgabe: Rate (mit Einheit), Zeitraum, gesuchte Größe (mit Einheit).", "Gesamteffekt = Integral der Rate über den Zeitraum."], high: "Recherchiere echte Daten (z. B. Leistung einer Solaranlage) und entwickle eine eigene Aufgabe für den Unterricht." },
   { low: ["Bestand = Anfangsbestand + Integral. Den Anfangsbestand nicht vergessen!", "Kontrolliere mit dem CAS: b(x):=B0+∫(r(t),t,0,x)."], high: "Bestimme für den Wasserspeicher den größten Bestand auf [0; 8] und begründe mit dem Vorzeichen von r." },
   { low: ["Schreibe immer einen Antwortsatz im Kontext.", "Prüfe: Ist das Ergebnis realistisch? Gilt das Modell im ganzen Zeitraum?"], high: "Vergleiche zwei Modelle für denselben Kontext und beurteile, welches besser passt." }],
 loops: [
@@ -1645,6 +1664,7 @@ function wireCopy(root) { $$(".cmd button", root).forEach(b => b.onclick = () =>
 const ST_RENDER = {
   start(m, box) {
     box.innerHTML = `<div class="stack">
+      ${m.stunde ? `<div class="note">${ic("tablet")}<span><b>Doppelstunde ${m.id} verpasst?</b> ${rich(m.stunde)}</span></div>` : ""}
       <div class="card why"><div class="ib">${ic("spark")}</div><div><h3>${esc(m.why.title)}</h3><p>${rich(m.why.text)}</p></div></div>
       <div class="two"><div class="card"><div class="kick">Leitfrage</div><p style="font-family:var(--f-display);font-size:22px;font-weight:700;margin:8px 0 0;line-height:1.25">${esc(m.leitfrage)}</p></div>
       <div class="card"><div class="kick">Deine Ziele heute</div><ul class="goals" style="margin-top:10px">${m.ziele.map((z, i) => `<li><span class="z">Z${i + 1}</span><span>${esc(z)}</span></li>`).join("")}</ul></div></div>
@@ -1801,7 +1821,7 @@ function renderHome() {
   const next = MISSIONS.find(m => !S.finished[m.id]) || MISSIONS[0];
   const anyStarted = Object.keys(S.station).length || S.xp;
   $("#app").innerHTML = `<section class="hero"><div><div class="kick">Mathematik Q1 · Integralrechnung · GK-A3 und GK-A4</div><h1>Integrallabor</h1>
-    <p>Zehn Selbstlernmissionen für zu Hause, eine pro Doppelstunde. Du rekonstruierst Bestände aus Änderungsraten, entdeckst den Hauptsatz und berechnest Flächen – mit interaktiven Laboren, sofortigem Feedback, Aufgaben ohne Hilfsmittel und mit dem TI-Nspire CAS. Bearbeite jede Mission vor der passenden Präsenzstunde.</p>
+    <p>Zehn Selbstlernmissionen, eine pro Doppelstunde. Hast du eine Stunde verpasst? Dann erarbeitest du ihren Stoff hier selbstständig: mit derselben Einstiegsaufgabe, denselben Aufgabentypen und denselben TI-Nspire-Befehlen wie im Unterricht. Du rekonstruierst Bestände aus Änderungsraten, entdeckst den Hauptsatz und berechnest Flächen – mit interaktiven Laboren, sofortigem Feedback, Aufgaben ohne Hilfsmittel und mit dem TI-Nspire CAS. Auch zum Wiederholen vor Klausuren.</p>
     <div class="actions"><a class="btn primary" href="#mission-${next.id}">${ic("rocket")}${anyStarted ? "Weiter mit" : "Starte"} Mission ${next.id}</a><a class="btn" href="#ablauf">${ic("map")}So funktioniert’s</a></div></div>
     <div class="hero-plot">${plot({ xr: [-0.4, 6.4], yr: [-3.4, 7], xs: 1, ys: 1, polys: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].map(x => ({ p: [[x, 0], [x, -0.45 * x * (x - 4.4)], [x + 0.4, -0.45 * x * (x - 4.4)], [x + 0.4, 0]], c: "c1", op: .14 })), areas: signedAreas(x => -0.45 * x * (x - 4.4), 0, 6), fns: [{ f: x => -0.45 * x * (x - 4.4), c: "c2", w: 4 }, { f: x => -0.15 * x ** 3 + 0.99 * x * x, from: 0, to: 6.2, c: "c1", w: 2.5, dash: 1 }], label: "Änderungsrate und Bestand" })}</div></section>
 
@@ -1835,7 +1855,7 @@ function renderHome() {
       <tr><td>Ableitung</td><td><code>d/dx(f(x))</code></td></tr>
       <tr><td>Dezimalzahl</td><td><b>ctrl + enter</b></td></tr></table></div>
       <div class="card"><div class="kick" style="color:var(--muted)">Für Lehrkräfte</div><h3 style="margin:6px 0 8px">Hinweise zum Einsatz</h3>
-      <p style="margin:0 0 8px;font-size:15.5px">Jede Mission entspricht einer Doppelstunde: Missionen 1–4 decken GK-A3 „Von der Änderungsrate zum Bestand“ ab (ca. 8 Std.), Missionen 5–10 GK-A4 „Der Hauptsatz der Differential- und Integralrechnung und seine Anwendungen“ (ca. 12 Std.). Die Module sind für die häusliche Selbstlernphase gedacht; der Fortschritt bleibt im Browser des jeweiligen Geräts. Lernende geben ihre Ergebnisse über „Lerntagebuch kopieren“ in Station 8 weiter.</p>
+      <p style="margin:0 0 8px;font-size:15.5px">Jede Mission entspricht einer Doppelstunde: Missionen 1–4 decken GK-A3 „Von der Änderungsrate zum Bestand“ ab (ca. 8 Std.), Missionen 5–10 GK-A4 „Der Hauptsatz der Differential- und Integralrechnung und seine Anwendungen“ (ca. 12 Std.). Jede Mission bildet den Stoff der zugehörigen Unterrichtsstunde ab (gleiche Einstiegsaufgabe, gleiche Aufgaben, gleiche CAS-Befehle). Sie ist gedacht für Schülerinnen und Schüler, die eine Stunde verpasst haben, und zum Wiederholen. Der Fortschritt bleibt im Browser des jeweiligen Geräts. Lernende geben ihre Ergebnisse über „Lerntagebuch kopieren“ in Station 8 weiter.</p>
       <div id="rs"><button type="button" class="btn sm ghost" id="reset">${ic("reset")}Fortschritt auf diesem Gerät zurücksetzen</button></div></div></div>
     <p class="foot">Aufgaben mit dem Vermerk „nach MNU“ sind an die MNU-Themenreihe Bildungsstandards (Zentrale Begriffe und Verfahren, Sek. II) angelehnt.</p>`;
   $("#reset").onclick = () => {
