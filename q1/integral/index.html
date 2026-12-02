@@ -650,7 +650,8 @@ vertiefung: [
 {
 id: 5, uv: "GK-A4", title: "Integral & Integralfunktion", short: "Startwert-Mission",
 leitfrage: "Was ändert sich, wenn man die Fläche nicht bei 0, sondern bei einem beliebigen Startwert a zu messen beginnt?",
-why: { title: "Warum dich das betrifft", text: "Ein Stromzähler zeigt den Verbrauch erst ab dem Tag, an dem er eingebaut wurde. Der Tageskilometerzähler im Auto beginnt, wenn du ihn auf 0 setzt. Die Integralfunktion ist genau so ein Zähler – mit frei wählbarem Startpunkt a." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Zähler-Duo an der Wärmepumpe“ (Üben), Integrale mit Flächenformeln (Beispiel f(t) = t + 1), das Startwert-Labor statt der Skizzieraufgabe und die Integralfunktion mit Parameter `i(x,a):=∫(f(t),t,a,x)` (CAS-Box). Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "An einer Wärmepumpe mit der Leistung P(t) = 0,5t (kW) hängen zwei Zähler: einer läuft seit 0 Uhr, einer wurde um 2 Uhr eingebaut. Beide messen dieselbe Leistung und zeigen doch verschiedene Werte. Ein Stromzähler zeigt den Verbrauch erst ab dem Tag, an dem er eingebaut wurde. Der Tageskilometerzähler im Auto beginnt, wenn du ihn auf 0 setzt. Die Integralfunktion ist genau so ein Zähler – mit frei wählbarem Startpunkt a." },
 ziele: [
   "Ich kann das bestimmte Integral ∫ₐᵇ f(x) dx als Bilanz orientierter Flächen deuten und mit Flächenformeln berechnen.",
   "Ich kann Werte einer Integralfunktion Iₐ(x) = ∫ₐˣ f(t) dt berechnen, auch für x < a.",
@@ -673,7 +674,8 @@ cas: { steps: [
   ["Integralfunktion mit Parameter a definieren (Funktion mit zwei Variablen)", "i(x,a):=∫(f(t),t,a,x)"],
   ["Term ansehen: Wie hängt er von a ab?", "i(x,a)"],
   ["Werte berechnen, z. B. I₂(4) und I₂(0)", "i(4,2)"],
-  ["Vergleich zweier Startwerte: Unterschied ist konstant", "i(x,0)-i(x,2)"]],
+  ["Vergleich zweier Startwerte: Unterschied ist konstant", "i(x,0)-i(x,2)"],
+  ["Für welche a ist Iₐ(6) = 0?", "solve(i(6,a)=0,a)"]],
   tip: "Wie im CAS-Skript (Kap. 02): Funktionen mit Parameter definierst du mit f(x,t):=… Hier ist a der Parameter." },
 merk: { title: "Integral und Integralfunktion", lines: [
   { q: "Das Integral ∫ₐᵇ f(x) dx ist die {{Bilanz der orientierten Flächen~Gesamtfläche~Steigung}} zwischen Graph und x-Achse von a bis b.", a: [0] },
@@ -683,6 +685,8 @@ merk: { title: "Integral und Integralfunktion", lines: [
 beispiel: { title: "Werte einer Integralfunktion", aufgabe: "Gegeben ist f(t) = t + 1. Berechne I₁(3) und I₁(0) mit Flächenformeln.", steps: [
   "I₁(3) = ∫₁³ (t + 1) dt: Trapez von t = 1 bis 3 mit den Höhen f(1) = 2 und f(3) = 4.", "I₁(3) = (2 + 4)/2 · 2 = 6.", "I₁(0): Fläche von 0 bis 1 ist ein Trapez mit den Höhen 1 und 2: (1 + 2)/2 · 1 = 1,5.", "Weil x = 0 links von a = 1 liegt, zählt sie negativ: I₁(0) = −1,5."] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Beruf", t: "num", q: "Zähler-Duo aus dem Unterricht: P(t) = 0,5t (kW). Zähler A misst ab 0 Uhr, Zähler B ab 2 Uhr. Was zeigt Zähler A um 4 Uhr (in kWh)?", a: 4, h: "Dreieck von 0 bis 4 mit Höhe P(4) = 2.", fb: "½ · 4 · 2 = 4 kWh. Zähler B zeigt 3 kWh: Der Unterschied ist immer 1 kWh." },
+  { lvl: "S", tool: "H", ctx: "Beruf", t: "num", q: "Was „zeigt“ Zähler B (Start 2 Uhr) für 1 Uhr? Gib den Wert von I₂(1) = ∫₂¹ 0,5t dt an.", a: -0.75, tol: 0.001, h: "Fläche von 1 bis 2 ist ein Trapez mit Höhen 0,5 und 1. Da x < a, wird das Vorzeichen umgekehrt.", fb: "Trapez: (0,5 + 1) : 2 · 1 = 0,75, also I₂(1) = −0,75." },
   { lvl: "B", tool: "H", t: "num", q: "∫₀⁵ 3 dx = ?", a: 15, fb: "Rechteck 5 · 3." },
   { lvl: "B", tool: "H", t: "num", q: "∫₀⁴ x dx = ?", a: 8, fb: "Dreieck ½ · 4 · 4." },
   { lvl: "B", tool: "H", t: "num", q: "∫₁³ 2x dx = ? (Trapez)", a: 8, fb: "(2 + 6)/2 · 2 = 8." },
@@ -730,7 +734,8 @@ MISSIONS.push(
 {
 id: 6, uv: "GK-A4", title: "Der Hauptsatz", short: "Hauptsatz-Mission",
 leitfrage: "Warum ist die Integralfunktion eine Stammfunktion – und wie berechnet man damit Integrale exakt?",
-why: { title: "Warum dich das betrifft", text: "Bisher war Integrieren mühsam: viele Streifen, Grenzwerte, Flächenformeln. Der Hauptsatz verbindet Ableiten und Integrieren und macht aus dem Flächenproblem eine kurze Rechnung. Er gilt als einer der wichtigsten Sätze der Mathematik – ohne ihn gäbe es keine moderne Physik, Wettervorhersage oder Computergrafik." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Wie schnell wächst die Schrittzahl?“ (Üben), die Streifen-Lupe statt des Begründungspuzzles, Stammfunktionen prüfen, das Beispiel ∫₁³ x² dx und die Bestätigung mit `d/dx(∫(f(t),t,1,x))` (CAS-Box). Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Ein Fitnesstracker kennt nur deine Schrittrate – die Schrittzahl ist eine Integralfunktion. Wie schnell sie gerade wächst, verrät der Hauptsatz. Bisher war Integrieren mühsam: viele Streifen, Grenzwerte, Flächenformeln. Der Hauptsatz verbindet Ableiten und Integrieren und macht aus dem Flächenproblem eine kurze Rechnung. Er gilt als einer der wichtigsten Sätze der Mathematik – ohne ihn gäbe es keine moderne Physik, Wettervorhersage oder Computergrafik." },
 ziele: [
   "Ich kann geometrisch-anschaulich begründen, warum Iₐ′(x) = f(x) gilt.",
   "Ich kann den Begriff Stammfunktion erklären und prüfen, ob F eine Stammfunktion von f ist.",
@@ -762,6 +767,8 @@ merk: { title: "Hauptsatz der Differential- und Integralrechnung", lines: [
 beispiel: { title: "Ein Integral mit dem Hauptsatz", aufgabe: "Berechne ∫₁³ x² dx ohne Hilfsmittel.", steps: [
   "Stammfunktion suchen: Welche Funktion hat die Ableitung x²? F(x) = ⅓x³, denn F′(x) = x².", "Einsetzen: F(3) = ⅓ · 27 = 9 und F(1) = ⅓.", "∫₁³ x² dx = F(3) − F(1) = 9 − ⅓ = 26/3 ≈ 8,67.", "Kontrolle mit dem CAS: ∫(x^2,x,1,3) liefert 26/3 ✓"] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Sport", t: "num", q: "Einstieg aus dem Unterricht: Um 10:00 Uhr läufst du mit 120 Schritten pro Minute. Mit wie vielen Schritten pro Minute wächst deine Schrittzahl I₀(x) in diesem Moment?", a: 120, h: "Ein schmaler Streifen hat die Fläche f(x) · h. Teile durch h.", fb: "I₀′(x) = f(x) = 120 Schritte pro Minute – genau das sagt der Hauptsatz." },
+  { lvl: "S", tool: "H", ctx: "Mathe", t: "mc", q: "Gegeben ist I(x) = ∫₁ˣ (t² − 1) dt. Was ist I′(x)?", o: ["x² − 1", "x³/3 − x", "2x"], a: 0, fb: "Hauptsatz: Die Ableitung der Integralfunktion ist die Randfunktion an der oberen Grenze. Ausrechnen ist nicht nötig." },
   { lvl: "B", tool: "H", t: "mc", q: "Ist F(x) = x³ + 5 eine Stammfunktion von f(x) = 3x²?", o: ["Ja, denn F′(x) = 3x².", "Nein, wegen der 5.", "Nein, F müsste x⁴ sein."], a: 0 },
   { lvl: "B", tool: "H", t: "mc", q: "Welche Funktion ist eine Stammfunktion von f(x) = 2x?", o: ["F(x) = x² − 7", "F(x) = 2", "F(x) = 2x²"], a: 0 },
   { lvl: "B", tool: "H", t: "num", q: "F(x) = x² ist eine Stammfunktion von 2x. Berechne ∫₁⁴ 2x dx.", a: 15, fb: "16 − 1 = 15." },
@@ -806,7 +813,8 @@ vertiefung: [
 {
 id: 7, uv: "GK-A4", title: "Stammfunktionen finden", short: "Rückwärts-Mission",
 leitfrage: "Wie findet man zu einer ganzrationalen Funktion eine Stammfunktion – ohne Hilfsmittel?",
-why: { title: "Warum dich das betrifft", text: "Die Ableitungsregeln kennst du schon. Jetzt drehst du sie um – wie beim Rückwärtsfahren: gleiche Straße, andere Richtung. Mit etwas Übung bildest du Stammfunktionen im Kopf und kannst jedes Ergebnis selbst durch Ableiten kontrollieren. Das brauchst du in jedem hilfsmittelfreien Prüfungsteil." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Die Spielfigur“ (Beispiel bei „Wissen sichern“), die drei Expertenregeln des Gruppenpuzzles (Potenzregel, Faktor- und Summenregel, Konstante und Punktprobe) im Labor und in den Übungen, Fehleraufgaben und die CAS-Kontrolle mit `∫(`, `d/dx(` und `solve(`. Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Eine Spieleentwicklerin kennt die Geschwindigkeit v(t) = 6t² − 4t + 3 einer Spielfigur und braucht ihre Position – dafür muss sie rückwärts ableiten. Die Ableitungsregeln kennst du schon. Jetzt drehst du sie um – wie beim Rückwärtsfahren: gleiche Straße, andere Richtung. Mit etwas Übung bildest du Stammfunktionen im Kopf und kannst jedes Ergebnis selbst durch Ableiten kontrollieren. Das brauchst du in jedem hilfsmittelfreien Prüfungsteil." },
 ziele: [
   "Ich kann Stammfunktionen von Potenzfunktionen xⁿ (n ∈ ℕ) und Konstanten angeben.",
   "Ich kann mit Faktor- und Summenregel Stammfunktionen ganzrationaler Funktionen bilden und durch Ableiten prüfen.",
@@ -837,6 +845,8 @@ merk: { title: "Regeln für Stammfunktionen", lines: [
 beispiel: { title: "Stammfunktion durch einen Punkt", aufgabe: "Bestimme die Stammfunktion von f(x) = 6x² − 4x + 3, deren Graph durch P(1 | 4) verläuft.", steps: [
   "Summandenweise: 6x² → 6 · ⅓x³ = 2x³;  −4x → −4 · ½x² = −2x²;  3 → 3x.", "F(x) = 2x³ − 2x² + 3x + C. Probe: F′(x) = 6x² − 4x + 3 ✓", "Punktprobe: F(1) = 2 − 2 + 3 + C = 3 + C = 4 ⇒ C = 1.", "Ergebnis: F(x) = 2x³ − 2x² + 3x + 1. Mit dem CAS: solve(ff(1)=4,c) liefert c = 1."] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Gaming", t: "num", q: "Spielfigur aus dem Unterricht: s(t) = 2t³ − 2t² + 3t + 1 ist die Position (Felder). Auf welchem Feld steht die Figur nach 2 Sekunden?", a: 15, h: "s(2) = 2 · 8 − 2 · 4 + 3 · 2 + 1", fb: "16 − 8 + 6 + 1 = 15. Probe: s′(t) = 6t² − 4t + 3 = v(t) und s(1) = 4." },
+  { lvl: "S", tool: "H", ctx: "Mathe", t: "mc", q: "Fehlerdetektive: Welche „Lösung“ ist richtig?", o: ["f(x) = 4x³ − x ⇒ F(x) = x⁴ − x²/2", "f(x) = 2x + 3 ⇒ F(x) = x² + 3", "f(x) = 6 ⇒ F(x) = 0"], a: 0, fb: "Nur die erste stimmt (Probe durch Ableiten). Richtig wären x² + 3x und 6x." },
   { lvl: "B", tool: "H", t: "mc", q: "Stammfunktion von x⁵?", o: ["⅙x⁶", "5x⁴", "x⁶"], a: 0 },
   { lvl: "B", tool: "H", t: "mc", q: "Stammfunktion von 4?", o: ["4x", "0", "4x²"], a: 0 },
   { lvl: "B", tool: "H", src: "MNU 6.1", t: "mc", q: "Stammfunktion von f(x) = 5x⁷?", o: ["⅝x⁸", "35x⁶", "5x⁸"], a: 0, fb: "5 · ⅛x⁸ = ⅝x⁸ (+ C)." },
@@ -881,7 +891,8 @@ vertiefung: [
 {
 id: 8, uv: "GK-A4", title: "Integrale berechnen & Rechenregeln", short: "Regel-Mission",
 leitfrage: "Welche Regeln machen das Berechnen von Integralen schneller – und wie rechnet man mit Parametern?",
-why: { title: "Warum dich das betrifft", text: "Im Abitur gibt es einen hilfsmittelfreien Teil. Dort zählt, ob du Integrale sicher auf dem Papier berechnest. Mit Intervalladditivität und Linearität sparst du Rechenarbeit, mit Parametern löst du gleich eine ganze Aufgabenfamilie – und mit dem CAS kontrollierst du dich selbst." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Die Skaterampe“ (Beispiel bei „Wissen sichern“), die vier Rechenregeln der Regelwerkstatt im Regel-Labor, hilfsmittelfreie Integrale und die Parameteraufgaben mit `solve(` und `|k>0` (CAS-Box). Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Die Seitenwand einer Skaterampe hat das Profil f(x) = a · x² + 1 – und bestellt sind nur 10 m² Beton. Wie groß darf a sein? Im Abitur gibt es einen hilfsmittelfreien Teil. Dort zählt, ob du Integrale sicher auf dem Papier berechnest. Mit Intervalladditivität und Linearität sparst du Rechenarbeit, mit Parametern löst du gleich eine ganze Aufgabenfamilie – und mit dem CAS kontrollierst du dich selbst." },
 ziele: [
   "Ich kann bestimmte Integrale ganzrationaler Funktionen hilfsmittelfrei mit [F(x)]ₐᵇ berechnen.",
   "Ich kann Intervalladditivität und Linearität nutzen, um Integrale geschickt zu berechnen.",
@@ -913,6 +924,8 @@ merk: { title: "Integrale berechnen – Rechenregeln", lines: [
 beispiel: { title: "Integral mit Parameter", aufgabe: "Berechne ∫₀² (a·x² + 1) dx in Abhängigkeit von a und bestimme a so, dass das Integral den Wert 10 hat.", steps: [
   "Stammfunktion: F(x) = ⅓a·x³ + x (a wird wie eine Zahl behandelt).", "[⅓a·x³ + x]₀² = (8/3 · a + 2) − 0 = 8/3 · a + 2.", "Bedingung: 8/3 · a + 2 = 10 ⇒ 8/3 · a = 8 ⇒ a = 3.", "Probe: ∫₀² (3x² + 1) dx = [x³ + x]₀² = 8 + 2 = 10 ✓ (CAS: solve(∫(a*x^2+1,x,0,2)=10,a))"] },
 ueben: [
+  { lvl: "B", tool: "H", ctx: "Beruf", t: "num", q: "Skaterampe aus dem Unterricht: Wie viele m² Beton braucht die Seitenwand für a = 0,5? (∫₀² (0,5x² + 1) dx, auf zwei Nachkommastellen)", a: 3.33, tol: 0.01, h: "[x³/6 + x]₀²", fb: "8/6 + 2 = 10/3 ≈ 3,33 m². Allgemein gilt A(a) = 8a/3 + 2." },
+  { lvl: "S", tool: "H", ctx: "Mathe", t: "num", q: "Bestimme k > 0 so, dass ∫₀ᵏ 2x dx = 16.", a: 4, h: "[x²]₀ᵏ = k²", fb: "k² = 16 ⇒ k = 4 (k = −4 entfällt)." },
   { lvl: "B", tool: "H", t: "num", q: "∫₀³ 2x dx = ?", a: 9 },
   { lvl: "B", tool: "H", t: "num", q: "∫₁² 3x² dx = ?", a: 7 },
   { lvl: "B", tool: "H", t: "num", q: "∫₋₁¹ x³ dx = ?", a: 0 },
@@ -957,7 +970,8 @@ vertiefung: [
 {
 id: 9, uv: "GK-A4", title: "Flächeninhalte berechnen", short: "Flächen-Mission",
 leitfrage: "Wie berechnet man echte Flächeninhalte – auch wenn der Graph die x-Achse schneidet oder die Fläche zwischen zwei Graphen liegt?",
-why: { title: "Warum dich das betrifft", text: "Architektinnen berechnen die Glasfläche geschwungener Fenster, Designer die Fläche eines Logos, Landschaftsplaner die Fläche eines Teichs zwischen zwei Uferlinien. Das Integral liefert exakte Werte – wenn man weiß, wann man Beträge nehmen und wo man aufteilen muss." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Keine Farbe nötig?“ (Beispiel bei „Wissen sichern“), die drei Expertenfälle des Gruppenpuzzles (Vorzeichenwechsel, zwei Graphen, Teich) im Flächen-Labor und in den Übungen und die CAS-Befehle mit `solve(` und `abs(`. Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Ein Praktikant rechnet für ein Wellenlogo ∫₀³ (x² − 2x) dx = 0 und meldet: „Keine Farbe nötig.“ Wo steckt der Fehler? Architektinnen berechnen die Glasfläche geschwungener Fenster, Designer die Fläche eines Logos, Landschaftsplaner die Fläche eines Teichs zwischen zwei Uferlinien. Das Integral liefert exakte Werte – wenn man weiß, wann man Beträge nehmen und wo man aufteilen muss." },
 ziele: [
   "Ich kann den Unterschied zwischen Integralwert und Flächeninhalt erklären.",
   "Ich kann Flächen zwischen Graph und x-Achse abschnittsweise über die Nullstellen berechnen.",
@@ -991,6 +1005,7 @@ merk: { title: "Flächeninhalte mit Integralen", lines: [
 beispiel: { title: "Fläche mit Vorzeichenwechsel", aufgabe: "Berechne den Flächeninhalt zwischen dem Graphen von f(x) = x² − 2x und der x-Achse über [0; 3].", steps: [
   "Nullstellen: x(x − 2) = 0 ⇒ x = 0; x = 2. Also zwei Abschnitte: [0; 2] und [2; 3].", "Stammfunktion: F(x) = ⅓x³ − x².", "∫₀² f(x) dx = F(2) − F(0) = 8/3 − 4 = −4/3;  ∫₂³ f(x) dx = F(3) − F(2) = 0 − (−4/3) = 4/3.", "A = |−4/3| + |4/3| = 8/3 ≈ 2,67. Das Integral über [0; 3] wäre 0!"] },
 ueben: [
+  { lvl: "S", tool: "H", ctx: "Natur", t: "num", q: "Teich aus dem Gruppenpuzzle (Experten C): Nordufer n(x) = −0,5x² + 2, Südufer s(x) = 0,25x² − 1 (1 Einheit = 10 m). Wie groß ist die Teichfläche in m²?", a: 800, h: "Schnittstellen ±2, dann ∫₋₂² (3 − 0,75x²) dx. 1 Flächeneinheit = 100 m².", fb: "12 − 4 = 8 FE = 800 m²." },
   { lvl: "B", tool: "H", t: "num", q: "Flächeninhalt zwischen f(x) = x² und der x-Achse über [0; 3]?", a: 9 },
   { lvl: "B", tool: "H", t: "mc", q: "Warum ist ∫₋₁¹ x³ dx = 0, obwohl Flächen eingeschlossen werden?", o: ["Die Flächen links (negativ) und rechts (positiv) sind gleich groß und heben sich auf.", "Weil x³ keine Fläche hat.", "Weil x³ = 0 ist."], a: 0 },
   { lvl: "B", tool: "H", t: "num", q: "Flächeninhalt zwischen f(x) = x³ und der x-Achse über [−1; 1]?", a: 0.5, fb: "2 · ¼ = 0,5." },
@@ -1035,7 +1050,8 @@ vertiefung: [
 {
 id: 10, uv: "GK-A4", title: "Bestände rekonstruieren", short: "Anwendungs-Mission",
 leitfrage: "Wie ermittelt man aus einer Änderungsrate den Gesamtbestand oder Gesamteffekt – und was bedeutet das Ergebnis in der Realität?",
-why: { title: "Warum dich das betrifft", text: "Wie viel Strom liefert eine Solaranlage an einem Sommertag? Wie viel Wasser ist nach einem Gewitter im Rückhaltebecken? Wie viele Fans sind nach zehn Minuten im Stadion? Solche Fragen beantwortest du, sobald eine Änderungsrate bekannt ist – heute bringst du alles aus den Missionen 1 bis 9 zusammen." },
+stunde: "Diese Mission ersetzt die Stunde: Einstieg „Energie-Check auf dem Schuldach“ (Üben), der Bestands-Rechner statt des Anwendungsprojekts, Rückhaltebecken (Beispiel) und Stadion mit `b(x):=∫(…)`, `solve(` und `fMax(` (CAS-Box). Arbeitsblatt und Selbstkontrollblatt bekommst du bei deiner Lehrkraft.",
+why: { title: "Warum dich das betrifft", text: "Wie viel Strom liefert die Photovoltaikanlage auf dem Schuldach an einem Sommertag? Wie viel Strom liefert eine Solaranlage an einem Sommertag? Wie viel Wasser ist nach einem Gewitter im Rückhaltebecken? Wie viele Fans sind nach zehn Minuten im Stadion? Solche Fragen beantwortest du, sobald eine Änderungsrate bekannt ist – heute bringst du alles aus den Missionen 1 bis 9 zusammen." },
 ziele: [
   "Ich kann den Gesamteffekt einer Änderungsrate als Integral berechnen und mit Einheit angeben.",
   "Ich kann den Bestand mit B(t) = B(0) + ∫₀ᵗ r(x) dx rekonstruieren.",
@@ -1067,6 +1083,8 @@ merk: { title: "Bestände rekonstruieren", lines: [
 beispiel: { title: "Rückhaltebecken nach einem Gewitter", aufgabe: "Wasser fließt in ein leeres Rückhaltebecken mit der Rate r(t) = −3t² + 12t (in m³/min, 0 ≤ t ≤ 4). Wie viel Wasser ist nach 4 Minuten im Becken, und wann fließt am meisten zu?", steps: [
   "Gesamtzufluss: ∫₀⁴ (−3t² + 12t) dt = [−t³ + 6t²]₀⁴ = −64 + 96 = 32 m³.", "Das Becken war leer (B(0) = 0) ⇒ nach 4 min sind 32 m³ im Becken.", "Größte Zuflussrate: r′(t) = −6t + 12 = 0 ⇒ t = 2; r(2) = 12 m³/min.", "Deutung: Nach 2 min strömt das Wasser am schnellsten zu, danach lässt der Regen nach. Nach t = 4 liefert das Modell negative Werte – es gilt nur für 0 ≤ t ≤ 4."] },
 ueben: [
+  { lvl: "S", tool: "C", ctx: "Energie", t: "num", q: "Energie-Check aus dem Unterricht: P(t) = −0,2(t − 6)(t − 18) in kW (t = Uhrzeit, 6 ≤ t ≤ 18). Wie viele kWh liefert die Anlage an diesem Tag?", a: 57.6, tol: 0.01, h: "∫(-0.2*(t-6)*(t-18),t,6,18)", fb: "57,6 kWh. Die mittlere Leistung ist 57,6 : 12 = 4,8 kW." },
+  { lvl: "X", tool: "C", ctx: "Energie", t: "num", q: "Die Schule verbraucht konstant 3 kW. Wie viel Energie (kWh) bleibt übrig, solange die Anlage mehr als 3 kW liefert? (eine Nachkommastelle)", a: 25.7, tol: 0.05, h: "solve(P(t)=3,t) liefert die Grenzen 12 ± √21; dann ∫(P(t)−3) zwischen ihnen.", fb: "Etwa 25,7 kWh Überschuss zwischen ca. 7:25 und 16:35 Uhr." },
   { lvl: "B", tool: "H", ctx: "Energie", t: "num", q: "Ein Wasserkocher arbeitet 3 Minuten lang mit konstant 2 kW. Energie in kWh? (3 min = 0,05 h)", a: 0.1 },
   { lvl: "B", tool: "H", t: "num", q: "Zuflussrate r(t) = 2t (L/min). Wie viele Liter fließen in den ersten 5 min zu?", a: 25 },
   { lvl: "B", tool: "H", t: "num", q: "B(0) = 100 und ∫₀⁵ r(t) dt = −30. Wie groß ist B(5)?", a: 70 },
